@@ -36,3 +36,7 @@ Targets PHP 8.3+ and Symfony 7.3+.
 | `examples/config/packages/monolog.yaml` | Part 3: `abuse` channel, Slack alerts with deduplication |
 
 These are examples, not a bundle: read them, adapt them, and test them in your own app.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
