@@ -1,0 +1,14 @@
+security:
+    firewalls:
+        api_partner:
+            pattern: ^/api/partner
+            stateless: true
+            custom_authenticators:
+                - App\Security\HmacAuthenticator
+        main:
+            lazy: true
+            provider: app_user_provider
+            form_login: ~
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'

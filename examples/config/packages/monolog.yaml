@@ -1,0 +1,19 @@
+monolog:
+    channels: ['abuse']
+
+when@prod:
+    monolog:
+        handlers:
+            abuse_alerts:
+                type: deduplication
+                handler: abuse_slack
+                channels: ['abuse']
+                deduplication_level: warning
+                time: 300 # at most one identical alert every 5 minutes
+            abuse_slack:
+                type: slackwebhook
+                nested: true
+                webhook_url: '%env(SLACK_ABUSE_WEBHOOK_URL)%'
+                channel: '#alerts-security'
+                level: warning
+                include_extra: true

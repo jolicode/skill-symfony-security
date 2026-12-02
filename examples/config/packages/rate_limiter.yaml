@@ -1,0 +1,39 @@
+framework:
+    rate_limiter:
+        api_global:            # global limit for the whole API
+            policy: sliding_window
+            limit: 300
+            interval: '1 minute'
+        api_penalty:           # strikes for clients that keep hitting the global limit
+            policy: fixed_window
+            limit: 30
+            interval: '10 minutes'
+        register:              # hard limit: nobody goes beyond it
+            policy: fixed_window
+            limit: 5
+            interval: '1 hour'
+        register_soft:         # soft limit: beyond it, a solved challenge is required
+            policy: fixed_window
+            limit: 2
+            interval: '1 hour'
+        password_reset:
+            policy: fixed_window
+            limit: 5
+            interval: '1 hour'
+        email_change:
+            policy: fixed_window
+            limit: 3
+            interval: '1 hour'
+        partner_sync:          # a partner that syncs data in bursts
+            policy: token_bucket
+            limit: 100
+            rate: { interval: '1 second', amount: 10 }
+
+when@prod:
+    framework:
+        cache:
+            default_redis_provider: '%env(REDIS_DSN)%'
+            pools:
+                cache.rate_limiter:  # shared between all app servers
+                    adapter: cache.adapter.redis
+        lock: '%env(REDIS_DSN)%'  # limiters also use a lock: share it too
