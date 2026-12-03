@@ -16,15 +16,15 @@ final class RegistrationController extends AbstractController
     #[Route('/api/register', methods: ['POST'])]
     public function register(
         Request $request,
-        #[Target('register')] RateLimiterFactoryInterface $registerLimiter,          // hard limit
-        #[Target('register_soft')] RateLimiterFactoryInterface $registerSoftLimiter, // soft limit
+        #[Target('register')] RateLimiterFactoryInterface $hardLimiterFactory,      // hard limit
+        #[Target('register_soft')] RateLimiterFactoryInterface $softLimiterFactory, // soft limit
         ProofOfWork $proofOfWork,
     ): JsonResponse {
         $ip = $request->getClientIp();
 
-        $registerLimiter->create($ip)->consume()->ensureAccepted(); // hard limit: 429 beyond it, challenge or not
+        $hardLimiterFactory->create($ip)->consume()->ensureAccepted(); // hard limit: 429 beyond it, challenge or not
 
-        $suspicious = !$registerSoftLimiter->create($ip)->consume()->isAccepted(); // soft limit: beyond it, challenge required
+        $suspicious = !$softLimiterFactory->create($ip)->consume()->isAccepted(); // soft limit: beyond it, challenge required
 
         if ($suspicious && !$proofOfWork->verify(
             (string) $request->headers->get('X-Challenge'),
