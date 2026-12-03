@@ -74,10 +74,10 @@ Tous les points de la série « Sécuriser Symfony à l'ère de l'IA », à coch
 <!-- TODO: lien vers la partie 3 -->
 
 ### Observabilité
-- [ ] Un canal Monolog `abuse` reçoit les limites dépassées, bannissements, signatures invalides, challenges échoués, connexions bloquées et pots de miel.
+- [ ] Un canal Monolog `abuse` reçoit les limites dépassées, bannissements, signatures invalides, challenges échoués, connexions bloquées et honeypots déclenchés.
 - [ ] Ces événements partent sur Slack (ou équivalent) avec déduplication.
 - [ ] Les logs d'abus ont une durée de conservation définie (les IPs sont des données personnelles).
-- [ ] Les formulaires publics ont un pot de miel, invisible aussi pour les lecteurs d'écran.
+- [ ] Les formulaires publics ont un honeypot, invisible aussi pour les lecteurs d'écran.
 - [ ] Un audit trail enregistre les actions sensibles, hors d'atteinte de l'application.
 - [ ] Aucun secret n'est loggé, et les arguments sensibles portent `#[\SensitiveParameter]`.
 - [ ] Un outil de suivi d'erreurs centralise les exceptions.
