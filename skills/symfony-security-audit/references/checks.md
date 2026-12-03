@@ -86,6 +86,7 @@ Detailed procedure for each audit area. Each check has an ID (used in the report
 **B3. Sensitive endpoints are limited** · API4, API6, A07
 - `php bin/console debug:router | rg -i "regist|signup|sign-up|login|password|reset|forgot|email|contact|report|invite|verify|2fa|otp|token|code"`.
 - For each, check the controller injects a limiter (`RateLimiterFactory`, `RateLimiterFactoryInterface`, `#[Target(...)]`) and consumes it, or a listener covers the path.
+- Injection style: on Symfony 8.1+, a limiter (or any named autowiring alias, e.g. cache pools such as `CacheItemPoolInterface $cacheRateLimiter`) injected only by argument name (`RateLimiterFactoryInterface $registerLimiter` without `#[Target]`) is deprecated and removed in 9.0 → P3, suggest `#[Target('register')]` (short name since 7.4, `#[Target('register.limiter')]` before). On Symfony 7.3+, `RateLimiterFactory` type-hints are deprecated in favour of `RateLimiterFactoryInterface` → P3.
 - FAIL (P1) for registration, password reset, OTP/2FA verification without a limit.
 
 **B4. Login throttling** · A07

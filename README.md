@@ -18,7 +18,7 @@ The skill is a static review of the code: its checks map to every category of th
 
 ## Examples
 
-Targets PHP 8.3+ and Symfony 7.3+.
+Targets PHP 8.3+ and Symfony 7.4+ (the short `#[Target]` names used for rate limiters need 7.4).
 
 | File | Article |
 |---|---|

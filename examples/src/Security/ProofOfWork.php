@@ -17,7 +17,7 @@ final readonly class ProofOfWork
 
     public function __construct(
         #[Autowire('%env(POW_SECRET)%')] #[\SensitiveParameter] private string $secret,
-        private CacheItemPoolInterface $cacheApp,
+        private CacheItemPoolInterface $cache,
         private ClockInterface $clock,
     ) {
     }
@@ -45,11 +45,11 @@ final readonly class ProofOfWork
             return false;
         }
 
-        $item = $this->cacheApp->getItem('pow_'.$salt);
+        $item = $this->cache->getItem('pow_'.$salt);
         if ($item->isHit()) { // one challenge, one use
             return false;
         }
-        $this->cacheApp->save($item->set(true)->expiresAfter(self::TTL));
+        $this->cache->save($item->set(true)->expiresAfter(self::TTL));
 
         return true;
     }

@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Security\ProofOfWork;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,8 +16,8 @@ final class RegistrationController extends AbstractController
     #[Route('/api/register', methods: ['POST'])]
     public function register(
         Request $request,
-        RateLimiterFactoryInterface $registerLimiter,     // "register" limiter
-        RateLimiterFactoryInterface $registerSoftLimiter, // "register_soft" limiter
+        #[Target('register')] RateLimiterFactoryInterface $registerLimiter,          // hard limit
+        #[Target('register_soft')] RateLimiterFactoryInterface $registerSoftLimiter, // soft limit
         ProofOfWork $proofOfWork,
     ): JsonResponse {
         $ip = $request->getClientIp();

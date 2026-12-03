@@ -30,7 +30,7 @@ final class HmacAuthenticator extends AbstractAuthenticator
 
     public function __construct(
         private readonly ApiClientRepository $clients,
-        private readonly CacheItemPoolInterface $cacheApp,
+        private readonly CacheItemPoolInterface $cache,
         private readonly ClockInterface $clock,
         private readonly LoggerInterface $logger,
     ) {
@@ -72,11 +72,11 @@ final class HmacAuthenticator extends AbstractAuthenticator
             throw new CustomUserMessageAuthenticationException('Invalid signature.');
         }
 
-        $item = $this->cacheApp->getItem('hmac_nonce_'.hash('xxh128', $apiKey.$nonce));
+        $item = $this->cache->getItem('hmac_nonce_'.hash('xxh128', $apiKey.$nonce));
         if ($item->isHit()) { // replay: a nonce can only be used once
             throw new CustomUserMessageAuthenticationException('Replayed request.');
         }
-        $this->cacheApp->save($item->set(true)->expiresAfter(2 * self::MAX_CLOCK_SKEW));
+        $this->cache->save($item->set(true)->expiresAfter(2 * self::MAX_CLOCK_SKEW));
 
         return new SelfValidatingPassport(new UserBadge($client->getUserIdentifier(), static fn () => $client));
     }

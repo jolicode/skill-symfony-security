@@ -5,6 +5,7 @@ namespace App\EventListener;
 use Monolog\Attribute\WithMonologChannel;
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -25,9 +26,9 @@ final readonly class ApiRateLimitListener
     private const BAN_DURATION = 3600;
 
     public function __construct(
-        private RateLimiterFactoryInterface $apiGlobalLimiter,
-        private RateLimiterFactoryInterface $apiPenaltyLimiter,
-        private CacheItemPoolInterface $cacheRateLimiter,
+        #[Target('api_global')] private RateLimiterFactoryInterface $apiGlobalLimiter,
+        #[Target('api_penalty')] private RateLimiterFactoryInterface $apiPenaltyLimiter,
+        #[Target('cache.rate_limiter')] private CacheItemPoolInterface $cacheRateLimiter,
         private LoggerInterface $logger,
     ) {
     }
