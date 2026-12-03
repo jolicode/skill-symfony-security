@@ -54,7 +54,7 @@ Every point of the "Securing Symfony in the age of AI" series, ready to tick. Ea
 ### Authentication
 - [ ] MFA is available to everyone and mandatory for admins.
 - [ ] MFA code checks are rate limited.
-- [ ] Changing an email or a password, or disabling MFA, asks again for the password or a second factor.
+- [ ] Changing an email or a password, or disabling MFA, asks again for the password or a second factor (Symfony 8.2 sudo mode: `IS_AUTHENTICATED_RECENTLY`, `IS_AUTHENTICATED_VERY_RECENTLY`).
 - [ ] JWTs are short-lived, with refresh tokens stored server-side.
 - [ ] JWTs use asymmetric keys kept out of the repository, and contain nothing sensitive.
 - [ ] Browser clients keep their token in an `HttpOnly` cookie, not in `localStorage`.

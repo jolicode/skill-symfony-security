@@ -54,7 +54,7 @@ Tous les points de la série « Sécuriser Symfony à l'ère de l'IA », à coch
 ### Authentification
 - [ ] La MFA est disponible pour tous et obligatoire pour les administrateurs.
 - [ ] La vérification des codes MFA est limitée en débit.
-- [ ] Changer d'email, de mot de passe ou désactiver la MFA redemande le mot de passe ou un second facteur.
+- [ ] Changer d'email, de mot de passe ou désactiver la MFA redemande le mot de passe ou un second facteur (mode sudo de Symfony 8.2 : `IS_AUTHENTICATED_RECENTLY`, `IS_AUTHENTICATED_VERY_RECENTLY`).
 - [ ] Les JWT ont une durée de vie courte, avec des refresh tokens stockés côté serveur.
 - [ ] Les JWT utilisent des clés asymétriques, gardées hors du dépôt, et ne contiennent rien de sensible.
 - [ ] Les clients navigateur stockent leur token dans un cookie `HttpOnly`, pas dans le `localStorage`.

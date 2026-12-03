@@ -172,6 +172,7 @@ Even with identical messages, response time can reveal whether an account exists
 **E2. Re-authentication for sensitive actions** · A07
 - Email change, password change, MFA disable, API key creation: check they require the current password or a recent second factor (`UserPasswordHasherInterface::isPasswordValid` on a "current password" field, `IS_AUTHENTICATED_FULLY`, recent-auth checks).
 - Missing → WARN (P2) for password/email change, P3 for the rest. Email change without verification of the new address → WARN (P2).
+- On Symfony 8.2+, `#[IsGranted('IS_AUTHENTICATED_RECENTLY')]` / `IS_AUTHENTICATED_VERY_RECENTLY` (sudo mode, also usable in `access_control` and `is_recently_authenticated()` expressions) count as PASS and are the fix to suggest; re-authentication then goes through `form_login`, OIDC or a `re_authentication_entry_point`. Before 8.2, suggest a "current password" field checked with `isPasswordValid()`. Note that `IS_AUTHENTICATED_FULLY` alone does not prove a *recent* login.
 
 **E3. JWT configuration** · A07, A04, API2
 - Skip (`N/A`) without JWT. `php bin/console debug:config lexik_jwt_authentication` (or the JWT library used).
