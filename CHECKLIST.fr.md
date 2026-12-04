@@ -89,7 +89,7 @@ Tous les points de la série « Sécuriser Symfony à l'ère de l'IA », à coch
 - [ ] Les dépendances JS sont auditées (`importmap:audit` ou `npm audit`).
 - [ ] Les fichiers de verrouillage sont versionnés, et la CI installe à partir d'eux.
 - [ ] Les mises à jour automatiques attendent quelques jours (`minimumReleaseAge`, `cooldown`).
-- [ ] `config.allow-plugins` est une liste courte et relue ; les scripts d'installation npm sont désactivés.
+- [ ] `config.allow-plugins` est une liste courte et relue ; côté npm, les scripts d'installation sont limités à une liste `npm approve-scripts` courte et versionnée (npm 12+), ou désactivés avec `--ignore-scripts` (npm 11 et avant).
 
 ### Infrastructure
 - [ ] Les requêtes des scanners (`/.env`, `/.git`, `/wp-admin`…) sont écartées avant PHP.

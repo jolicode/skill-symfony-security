@@ -89,7 +89,7 @@ Every point of the "Securing Symfony in the age of AI" series, ready to tick. Ea
 - [ ] JS dependencies are audited (`importmap:audit` or `npm audit`).
 - [ ] Lock files are committed, and CI installs from them.
 - [ ] Automated updates wait a few days (`minimumReleaseAge`, `cooldown`).
-- [ ] `config.allow-plugins` is a short, reviewed list; npm install scripts are disabled.
+- [ ] `config.allow-plugins` is a short, reviewed list; on the npm side, install scripts are limited to a short, committed `npm approve-scripts` allowlist (npm 12+), or disabled with `--ignore-scripts` (npm 11 and earlier).
 
 ### Infrastructure
 - [ ] Scanner requests (`/.env`, `/.git`, `/wp-admin`…) are dropped before PHP.

@@ -272,7 +272,9 @@ Even with identical messages, response time can reveal whether an account exists
 
 **H5. Install-time code execution limited** · A03, A08
 - `composer.json` → `config.allow-plugins`: `true` (allow all) → WARN (P2); a short explicit list → PASS.
-- CI/Dockerfiles: `npm ci` / `npm install` without `--ignore-scripts` → note (P3).
+- npm install scripts: find the npm version in use (`packageManager` / `engines` in `package.json`, `.nvmrc` / `.node-version`, CI images, Dockerfiles).
+  - npm 12+: dependency install scripts are blocked by default; only packages in the `package.json` allowlist written by `npm approve-scripts` run theirs. Review that allowlist: long or unexplained entries → note (P3). `allow-scripts` forced back on globally (`.npmrc`, CI flags) → WARN (P2).
+  - npm 11 and earlier: `npm ci` / `npm install` without `--ignore-scripts` in CI/Dockerfiles → note (P3), and suggest upgrading to npm 12.
 
 **H6. Update policy** · A03
 - `.github/dependabot.yml` (`cooldown`), `renovate.json` / `.github/renovate.json5` (`minimumReleaseAge`).
