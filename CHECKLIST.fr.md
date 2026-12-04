@@ -10,7 +10,7 @@ Tous les points de la série « Sécuriser Symfony à l'ère de l'IA », à coch
 - [ ] Chaque entrée passe par un DTO validé (`#[MapRequestPayload]`, `#[MapQueryString]`, `#[MapUploadedFile]`).
 - [ ] Chaque champ a une limite : `Range` pour les nombres (taille de page, offset), `Choice` pour les valeurs connues, `Count` pour les tableaux, `Length` pour les chaînes.
 - [ ] La profondeur des inclusions de ressources liées est limitée.
-- [ ] La taille du request body est limitée au niveau du serveur Web et de PHP.
+- [ ] La taille du corps de requête est limitée au niveau du serveur Web et de PHP.
 - [ ] Le tri et les filtres passent par une liste blanche, jamais un nom de champ brut vers Doctrine ou SQL.
 - [ ] Le HTML riche est nettoyé avec le composant HtmlSanitizer.
 - [ ] Les uploads sont vérifiés sur leur contenu, ré-encodés et stockés hors de la racine Web, avec un nom généré.
